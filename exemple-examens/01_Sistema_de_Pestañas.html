@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sistema de Pestañas</title>
+    <style>
+      .pestanas {
+        display: flex;
+        border-bottom: 2px solid #ccc;
+      }
+      .pestana {
+        padding: 10px 20px;
+        border: none;
+        background: #f0f0f0;
+        cursor: pointer;
+        margin-right: 5px;
+        border-radius: 5px 5px 0 0;
+      }
+      .pestana.activa {
+        background: #007bff;
+        color: white;
+      }
+      .contenido-pestana {
+        display: none;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-top: none;
+      }
+      .contenido-pestana.activa {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pestanas">
+      <button class="pestana activa" data-contenido="contenido1">
+        Información
+      </button>
+      <button class="pestana" data-contenido="contenido2">Galería</button>
+      <button class="pestana" data-contenido="contenido3">Contacto</button>
+    </div>
+
+    <div id="contenido1" class="contenido-pestana activa">
+      <h2>Información General</h2>
+      <p>Este es el contenido de la pestaña de información.</p>
+    </div>
+
+    <div id="contenido2" class="contenido-pestana">
+      <h2>Galería de Imágenes</h2>
+      <p>Aquí irían las imágenes de la galería.</p>
+    </div>
+
+    <div id="contenido3" class="contenido-pestana">
+      <h2>Formulario de Contacto</h2>
+      <p>Información para contactar con nosotros.</p>
+    </div>
+
+    <script>
+      function crearSistemaPestanas() {
+        // EJERCICIO 1: Completa esta función (3 puntos)
+        // 1. Selecciona todos los botones de pestañas
+        // 2. Añade un event listener a cada botón
+        // 3. Cuando se haga clic en una pestaña:
+        //    - Quita la clase 'activa' de TODAS las pestañas y contenidos
+        //    - Añade la clase 'activa' a la pestaña clickeada
+        //    - Muestra el contenido correspondiente usando data-contenido
+
+        // 1. Seleccionar todos los botones de pestañas
+    const pestanas = document.querySelectorAll('.pestana');
+    
+    // 2. Añadir event listener a cada pestaña
+    pestanas.forEach(pestana => {
+        pestana.addEventListener('click', function() {
+            // 3. Quitar clase 'activa' de todas las pestañas
+            pestanas.forEach(p => p.classList.remove('activa'));
+            
+            // 4. Quitar clase 'activa' de todos los contenidos
+            const contenidos = document.querySelectorAll('.contenido-pestana');
+            contenidos.forEach(contenido => contenido.classList.remove('activa'));
+            
+            // 5. Añadir clase 'activa' a la pestaña clickeada
+            this.classList.add('activa');
+            
+            // 6. Mostrar el contenido correspondiente
+            const idContenido = this.getAttribute('data-contenido');
+            const contenidoActivo = document.getElementById(idContenido);
+            contenidoActivo.classList.add('activa');
+        });
+    });
+      }
+
+      // Inicializar cuando el DOM esté cargado
+      document.addEventListener("DOMContentLoaded", crearSistemaPestanas);
+    </script>
+  </body>
+</html>

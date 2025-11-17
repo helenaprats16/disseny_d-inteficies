@@ -1,0 +1,139 @@
+body {
+	background:lightyellow;
+}
+
+.contenedor, div  {
+	margin:10px;
+
+}
+
+.elem {
+	margin:3px;
+	border:1px solid black;
+	padding:4px;
+	width:2em;
+	display:inline-block;
+}
+
+
+
+
+/*box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;*/
+/*box-shadow: rgb(85, 91, 255) 0px 0px 0px 3px, rgb(31, 193, 27) 0px 0px 0px 6px, rgb(255, 217, 19) 0px 0px 0px 9px, rgb(255, 156, 85) 0px 0px 0px 12px, rgb(255, 85, 85) 0px 0px 0px 15px;*/
+/* 	background-image: url("850csi.jpeg"); */
+/* border-radius: 2px*/
+/*
+	background-image: url("../imagenes/mortadelo.jpeg");
+	background-size: 100%;
+	background-repeat: no-repeat;
+	*/
+
+.descripcion{
+	padding:.3em;
+	font-family:'Courier New', Courier, monospace;
+	font-size:1rem;
+}
+
+
+:first-child { /*Primer fill de tots els elements (es pinta el primer div ja que es el primer fill de body)*/
+	border : 2px solid blue;
+}
+
+
+div > :first-child { /*els primers fills d'un div*/
+	background-image: url("./mortadelo.jpeg");
+	background-size: 100%;
+	background-repeat: no-repeat;
+}
+
+div:first-child{ /*elements que siguen fills pero que siguen divs*/
+	border-radius: 5px;
+	background-color:lightgreen;
+}
+
+.minicontenedor:first-child{/*El primer fill de siga que la clase contendor*/
+	outline: 10px solid orange;
+}
+
+div :first-child{/*Dins d'un div, qualsevol element que tinga un primer fill*/
+	outline:4px solid pink;
+}
+
+
+ {
+	border:10px solid red;
+}
+
+ {
+	border:10px solid red;
+}
+
+ {
+	outline: 3px dotted darkblue;
+}
+
+
+
+ {
+	font-size:0.76em;
+}
+
+/*si lo ponemos junto se tiene que cumplir todo, con un espacio no*/
+.contenedor :nth-child(4) {/*tots els 4º fills de la classe contenedor*/
+	background-color:blue;
+	color:white;
+}
+
+/* An + B     A: paso  B: desplazamiento inicial  + - afectan a la n */
+
+#sinco :nth-child(3n) , #sei :nth-child(3n+6) , #ciete :nth-child(-4n+10), #ocho :nth-child(2n+8){
+box-shadow: rgb(85, 91, 255) 0px 0px 0px 3px, rgb(31, 193, 27) 0px 0px 0px 6px, rgb(255, 217, 19) 0px 0px 0px 9px, rgb(255, 156, 85) 0px 0px 0px 12px, rgb(255, 85, 85) 0px 0px 0px 15px;
+}
+/*
+De la clase #sinco: que es pinten els fills multiples de 3
+De la clase #sei: que es pinte a partir del fill 6 i de 3 en 3
+De la clase #ciete: que es pinte a partir del 10 cap arrere de 4 en 4
+De la clase #ocho: que es pinte a partir del fill 8 cap avant de dos en dos*/
+
+
+
+
+/* 2, 5, 8  de un total de 16 (clase supercontenedor) */
+{
+	background-color:lightblue;
+
+}
+
+
+/* 2, 5, 8  de un total de 16 (clase supercontenedor) */
+
+
+ {
+	background:lightseagreen;
+	}
+{
+	outline:2px dotted red;
+}
+
+{
+	color:white;
+	font-weight: bold;
+
+}
+
+{
+	border:4px solid black;
+}
+
+ {
+	color:white;
+}
+
+ {
+}
+
+
+
+
+
+

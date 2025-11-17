@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .item {
+      margin: 1em;
+      border: 1px solid;
+      background-color: aliceblue;
+    }
+    .container {
+      display: flex;
+      background-color: lightcoral;
+    }
+    .inline-flex {
+      display: inline-flex;
+      background-color: lightcoral;
+    }
+    .flex-directionrow {
+      flex-direction: row;
+    }
+    .flex-directioncolumn {
+      flex-direction: column;
+    }
+    .flex-directionrow-reverse {
+      flex-direction: row-reverse;
+    }
+    .flex-directioncolumne-reverse {
+      flex-direction: column-reverse;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .nowrap {
+      flex-wrap: nowrap;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+    .justify-between {
+      justify-content: space-between;
+    }
+    .justify-around {
+      justify-content: space-around;
+    }
+    .justify-evenly {
+      justify-content: space-evenly;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+    .align-start {
+      align-items: flex-start;
+    }
+    .align-end {
+      align-items: flex-end;
+    }
+    .align-stretch {
+      align-items: stretch;
+    }
+
+    .content-center {
+      align-content: center;
+    }
+    .content-between {
+      align-content: space-between;
+    }
+    .content-around {
+      align-content: space-around;
+    }
+    .content-evenly {
+      align-content: space-evenly;
+    }
+    .content-stretch {
+      align-content: stretch;
+    }
+
+    .order1 {
+      order: 1;
+    }
+    .order2 {
+      order: 2;
+    }
+    .order3 {
+      order: 3;
+    }
+
+    .grow1 {
+      flex-grow: 1;
+    }
+    .grow2 {
+      flex-grow: 2;
+    }
+
+    .shrink0 {
+      flex-shrink: 0;
+    }
+
+    .basis100 {
+      flex-basis: 100px;
+    }
+    .basis200 {
+      flex-basis: 200px;
+    }
+  </style>
+  <body>
+    <h1>Dos tipos de display => flex i inline-flex</h1>
+    <h2>1. Display: flex</h2>
+    <div class="container">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+    <h2>2. Display: flex</h2>
+    <div class="inline-flex">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+    <br /><br /><br />
+    <h1 style="color: rgb(15, 155, 201)">FLEX</h1>
+    <h1>1. Display: flex [flex-direction: row] (per defecte)</h1>
+    <div class="container flex-directionrow">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+    <h1>2. Display: flex [flex-direction: column]</h1>
+    <div class="container flex-directioncolumn">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+    <h1>3. Display: flex [flex-direction: row-reverse]</h1>
+    <div class="container flex-directionrow-reverse">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+    <h1>4. Display: flex [flex-direction: columne-reverse]</h1>
+    <div class="container flex-directioncolumne-reverse">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+    <h1>1. Display: flex</h1>
+    <div class="container">
+      <div class="item">Hola que tal</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+
+    <h1 style="color: rgb(15, 155, 201)">WRAP</h1>
+    <h2>flex-wrap: wrap</h2>
+    <div class="container wrap">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+
+    <h2>flex-wrap: nowrap</h2>
+    <div class="container nowrap">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+
+    <h1 style="color: rgb(15, 155, 201)">JUSTIFY-CONTENT</h1>
+    <h2>justify-content: center</h2>
+    <div class="container justify-center">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+
+    <h2>justify-content: space-between</h2>
+    <div class="container justify-between">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+
+    <h2>justify-content: space-around</h2>
+    <div class="container justify-around">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+
+
+    <h2>justify-content: space-evenly</h2>
+    <div class="container justify-evenly">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+    <h1 style="color: rgb(15, 155, 201)">ALIGN-CONTENT</h1>
+    
+    <h2>align-content: center</h2>
+    <div class="container wrap content-center" style="height: 200px">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+
+    <h2>align-content: space-between</h2>
+    <div class="container wrap content-between" style="height: 200px">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+    
+    <h2>align-content: space-around</h2>
+    <div class="container wrap content-around" style="height: 200px">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+    <h2>align-content: space-evenly</h2>
+    <div class="container wrap content-evenly" style="height: 200px">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+
+    <h2>align-content: stretch</h2>
+    <div class="container wrap content-stretch" style="height: 200px">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+
+
+    <h1 style="color: rgb(15, 155, 201)">ALIGN-ITEMS</h1>
+    <h2>align-items: center</h2>
+    <div class="container align-center" style="height: 120px">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+    <h2>align-items: flex-start</h2>
+    <div class="container align-start" style="height: 120px">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+
+    <h2>align-items: flex-end</h2>
+    <div class="container align-end" style="height: 120px">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+    <h2>align-items: stretch</h2>
+    <div class="container align-stretch" style="height: 120px">
+      <div class="item">A</div>
+      <div class="item">B</div>
+      <div class="item">C</div>
+    </div>
+
+    
+
+    <h1 style="color: rgb(15, 155, 201)">ORDER</h1>
+    <div class="container">
+      <div class="item order3">A (order 3)</div>
+      <div class="item order1">B (order 1)</div>
+      <div class="item order2">C (order 2)</div>
+    </div>
+
+    <h1 style="color: rgb(15, 155, 201)">FLEX-GROW</h1>
+    <div class="container">
+      <div class="item grow1">GROW 1</div>
+      <div class="item grow2">GROW 2</div>
+      <div class="item">0</div>
+    </div>
+
+    <h1 style="color: rgb(15, 155, 201)">FLEX-SHRINK</h1>
+    <div class="container" style="width: 300px">
+      <div class="item shrink0" style="width: 200px">NO SHRINK</div>
+      <div class="item" style="width: 200px">SHRINK</div>
+    </div>
+
+    <h1 style="color: rgb(15, 155, 201)">FLEX-BASIS</h1>
+    <div class="container">
+      <div class="item basis100">100px</div>
+      <div class="item basis200">200px</div>
+      <div class="item">AUTO</div>
+    </div>
+  </body>
+</html>
+

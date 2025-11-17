@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Modo Oscuro/Claro</title>
+  <style>
+    body {
+      background: white;
+      color: black;
+      transition: all 0.3s ease;
+    }
+    body.modo-oscuro {
+      background: #1a1a1a;
+      color: white;
+    }
+    .interruptor {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      margin: 20px;
+    }
+    .contenedor {
+      padding: 20px;
+      margin: 20px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <button class="interruptor">🌙 Modo Oscuro</button>
+  
+  <div class="contenedor">
+    <h1>Bienvenido a nuestra página</h1>
+    <p>Este es un ejemplo de contenido que cambia con el modo oscuro/claro.</p>
+  </div>
+
+  <script>
+    function inicializarModoOscuro() {
+      // EJERCICIO 3: Completa esta función (2 puntos)
+      // 1. Selecciona el botón interruptor y el body
+      // 2. Añade un event listener al botón
+      // 3. Cuando se haga clic:
+      //    - Alterna la clase 'modo-oscuro' en el body
+      //    - Cambia el texto del botón según el modo:
+      //      "🌙 Modo Oscuro" cuando está en modo claro
+      //      "☀️ Modo Claro" cuando está en modo oscuro
+      
+      // 1. Selecciona el botón interruptor y el body
+    const botonInterruptor = document.querySelector('.interruptor');
+    const body = document.body;
+    
+    // 2. Añade event listener al botón
+    botonInterruptor.addEventListener('click', function() {
+        // 3. Alterna la clase 'modo-oscuro' en el body
+        body.classList.toggle('modo-oscuro');
+        
+        // 4. Cambia el texto del botón según el modo
+        if (body.classList.contains('modo-oscuro')) {
+            botonInterruptor.textContent = '☀️ Modo Claro';
+        } else {
+            botonInterruptor.textContent = '🌙 Modo Oscuro';
+        }
+    });
+
+
+
+    }
+
+    document.addEventListener('DOMContentLoaded', inicializarModoOscuro);
+  </script>
+</body>
+</html>

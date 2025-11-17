@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador Interactivo</title>
+  <style>
+    .contador {
+      text-align: center;
+      margin: 50px;
+      font-family: Arial, sans-serif;
+    }
+    .valor {
+      font-size: 3em;
+      margin: 20px;
+      color: #007bff;
+    }
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.5em;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .reset {
+      background: #dc3545;
+    }
+    .reset:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="contador">
+    <h2>Contador Interactivo</h2>
+    <div class="valor" id="valor-contador">0</div>
+    <div class="botones">
+      <button id="decrementar">-</button>
+      <button id="reset" class="reset">Reset</button>
+      <button id="incrementar">+</button>
+    </div>
+  </div>
+
+  <script>
+    function inicializarContador() {
+    // 1. Selecciona los botones y el elemento del valor
+    const botonDecrementar = document.getElementById('decrementar');
+    const botonReset = document.getElementById('reset');
+    const botonIncrementar = document.getElementById('incrementar');
+    const elementoValor = document.getElementById('valor-contador');
+    
+    // 2. Inicializa la variable contador en 0
+    let contador = 0;
+    
+    // 3. Función para actualizar el contador en la pantalla
+    function actualizarContador() {
+        elementoValor.textContent = contador;
+        
+        // Cambiar color según el valor
+        if (contador > 0) {
+            elementoValor.style.color = '#28a745'; // Verde para positivos
+        } else if (contador < 0) {
+            elementoValor.style.color = '#dc3545'; // Rojo para negativos
+        } else {
+            elementoValor.style.color = '#007bff'; // Azul para cero
+        }
+    }
+    
+    // 4. Añade event listeners a cada botón
+    botonIncrementar.addEventListener('click', function() {
+        contador++;
+        actualizarContador();
+    });
+    
+    botonDecrementar.addEventListener('click', function() {
+        contador--;
+        actualizarContador();
+    });
+    
+    botonReset.addEventListener('click', function() {
+        contador = 0;
+        actualizarContador();
+    });
+    
+    // Inicializar el contador
+    actualizarContador();
+}
+
+    document.addEventListener('DOMContentLoaded', inicializarContador);
+  </script>
+</body>
+</html>

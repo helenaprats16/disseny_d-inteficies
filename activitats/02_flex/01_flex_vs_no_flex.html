@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="./01_flex_vs_no_flex.css" />
+
+    <style></style>
+  </head>
+
+  <body>
+    <h1>TÍTULO</h1>
+    <div class="descripcion">Esto es una descripción</div>
+
+    <h1>1. Container base (Sin Flex)</h1>
+    <div class="descripcion">
+      Container e items (divs azules) sin nada especial. El estiramiento en
+      anchura es natural. La altura de cada item se obtiene por el texto que
+      contiene
+    </div>
+    <div class="container">
+      <div class="item">1 (text-align:center; margin:.5em )</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+    </div>
+
+    <h1>2. Container base (Sin Flex) items div inline</h1>
+    <div class="descripcion">
+      Estos items son div con display:inline; Por ello el alineamiento es baseline
+      (texto) los elementos inline no se comportan igual con el margen vertical
+    </div>
+    <div class="container">
+      <div class="item item-inline">1 (text-align:center; margin:.5em )</div>
+      <div class="item item-inline">2</div>
+      <div class="item item-inline">3</div>
+      <div class="item item-inline">4</div>
+    </div>
+
+    <h1>3. Container base (Sin Flex) items div inline-block</h1>
+    <div class="descripcion">
+      Estos items son div con display:inline-block; Por ello el alineamiento es
+      baseline (texto) tiene un minimo de margen no como el inline
+    </div>
+    <div class="container">
+      <div class="item item-inlineblock">
+        1 (text-align:center; margin:.5em )
+      </div>
+      <div class="item item-inlineblock">2</div>
+      <div class="item item-inlineblock">3</div>
+      <div class="item item-inlineblock">4</div>
+    </div>
+
+    <h1>4. Container base (Sin Flex)</h1>
+    <div class="descripcion">
+      Container e items (divs azules) sin nada especial. El estiramiento en
+      anchura es natural. La altura de cada item se obtiene por el texto que
+      contiene
+    </div>
+    <div class="container">
+      <div class="item item-ancho">1 (text-align:center; margin:.5em )</div>
+      <div class="item item-ancho">2</div>
+      <div class="item item-ancho">3</div>
+      <div class="item item-ancho">4</div>
+    </div>
+
+    <h1>5. Container base (Sin Flex) items div inline</h1>
+    <div class="descripcion">
+      Se ha añadidio la clase item-ancho.<br>
+      [No canvia el tamaño a mas ancho porque el inline no puede aplicar ni witdth ni height]
+    </div>
+    <div class="container"><!--Añadimos la clase item-ancho para ponerle width:100px pero el inline lo ignora-->
+      <div class="item item-inline item-ancho">
+        1 (text-align:center; margin:.5em )
+      </div>
+      <div class="item item-inline item-ancho">2</div>
+      <div class="item item-inline item-ancho">3</div>
+      <div class="item item-inline item-ancho">4</div>
+    </div>
+
+    <h1>6. Container base FLEX</h1>
+    <div class="descripcion">
+      El contenedor es flex i y todos son hijos de un flex (pero no quiere decir que hereden el comportamiento de flex)
+      col·loca els ítems en fila horitzontal dins del contenedor ()
+    </div>
+    <div class="container container-flex">
+      <div class="item">1 (text-align:center; margin:.5em )</div>
+      un texto por aqui
+      <div class="item ">2</div>
+      <div class="item">3</div>
+      <span>un span por alla</span>
+      <div class="item">4</div>
+    </div>
+
+    <h1>7. Container base FLEX flex-directin:column</h1>
+    <div class="descripcion">
+      Container con direccion de columna pero como el div no tiene flex no hace nada  </div>
+    <div class="container directionColumn">
+      <div class="item">1 (text-align:center; margin:.5em )</div>
+      un texto por aqui
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <span>un span por alla</span>
+      <div class="item">4</div>
+    </div>
+
+    <h1>8. Container Flex. Items Anchos</h1>
+    <div class="descripcion">Nada especial.. intems algo anchos</div>
+    <div class="container container-flex">
+      <div class="item item-muyancho">1 (text-align:center; margin:.5em )</div>
+      <div class="item item-muyancho">2</div>
+      <div class="item item-muyancho">3</div>
+      <div class="item item-muyancho">4</div>
+      <div class="item item-muyancho">2</div>
+      <div class="item item-muyancho">3</div>
+      <div class="item item-muyancho">4</div>
+    </div>
+
+    <h1>9. Container Flex. Items Anchos</h1>
+    <div class="descripcion">Nada especial.. intems algo anchos</div>
+    <div class="container container-flex ">
+      <div class="item item-muyancho">1 (text-align:center; margin:.5em )</div>
+      <div class="item item-muyancho">En un lugar de la mancha</div>
+      <div class="item item-muyancho">
+        ronronronrornronronronronronronronronronr
+      </div>
+      <div class="item item-muyancho">sol solet</div>
+      <div class="item item-muyancho">2</div>
+      <div class="item item-muyancho">hola hola hoal hoal</div>
+      <div class="item item-muyancho">4</div>
+    </div>
+
+    <h1>10. Container Flex. Items Anchos</h1>
+    <div class="descripcion">ahora con flex-wrap:wrap</div>
+    <div class="container container-flex container-wrap">
+      <div class="item item-muyancho">1 (text-align:center; margin:.5em )</div>
+      <div class="item item-muyancho">En un lugar de la mancha</div>
+      <div class="item item-muyancho">
+        ronronronrornronronronronronronronronronr
+      </div>
+      <div class="item item-muyancho">sol solet</div>
+      <div class="item item-muyancho">2</div>
+      <div class="item item-muyancho">hola hola hoal hoal</div>
+      <div class="item item-muyancho">4</div>
+    </div>
+
+    <h1>11. Container Flex. Items Anchos</h1>
+    <div class="descripcion">ahora con flex-wrap:wrap items SIN width</div>
+    <div class="container container-flex container-wrap">
+      <div class="item">1 (text-align:center; margin:.5em )</div>
+      <div class="item">En un lugar de la mancha</div>
+      <div class="item">
+        ronronronrornronronronronronronronronronrasdfasdfasdkjbhfawdifuhasdiouh
+      </div>
+      <div class="item">sol solet</div>
+      <div class="item">2</div>
+      <div class="item">hola hola hoal hoal</div>
+      <div class="item">4</div>
+    </div>
+
+    <h1>12. Container FLEX. Colum-directin:column con wrap</h1>
+    <div class="descripcion">con wrap</div>
+    <div class="container container-flex directionColumn container-wrap">
+      <div class="item">1 (text-align:center; margin:.5em )</div>
+      <div class="item">2 (text-align:center; margin:.5em )</div>
+      <div class="item">3 (text-align:center; margin:.5em )</div>
+      <div class="item">4 (text-align:center; margin:.5em )</div>
+      <div class="item">5 (text-align:center; margin:.5em )</div>
+      <div class="item">6 (text-align:center; margin:.5em )</div>
+      <div class="item">7 (text-align:center; margin:.5em )</div>
+      <div class="item">8 (text-align:center; margin:.5em )</div>
+      <div class="item">9 (text-align:center; margin:.5em )</div>
+      <div class="item">10 (text-align:center; margin:.5em )</div>
+      <div class="item">11 (text-align:center; margin:.5em )</div>
+      <div class="item">12 (text-align:center; margin:.5em )</div>
+      <div class="item">13 (text-align:center; margin:.5em )</div>
+    </div>
+
+	<h1>13. Container FLEX. Colum-directin:column NO wrap</h1>
+    <div class="descripcion">con wrap</div>
+    <div class="container container-flex directionColumn ">
+      <div class="item">1 (text-align:center; margin:.5em )</div>
+      <div class="item">2 (text-align:center; margin:.5em )</div>
+      <div class="item">3 (text-align:center; margin:.5em )</div>
+      <div class="item">4 (text-align:center; margin:.5em )</div>
+      <div class="item">5 (text-align:center; margin:.5em )</div>
+      <div class="item">6 (text-align:center; margin:.5em )</div>
+      <div class="item">7 (text-align:center; margin:.5em )</div>
+      <div class="item">8 (text-align:center; margin:.5em )</div>
+      <div class="item">9 (text-align:center; margin:.5em )</div>
+      <div class="item">10 (text-align:center; margin:.5em )</div>
+      <div class="item">11 (text-align:center; margin:.5em )</div>
+      <div class="item">12 (text-align:center; margin:.5em )</div>
+      <div class="item">13 (text-align:center; margin:.5em )</div>
+    </div>
+  </body>
+</html>

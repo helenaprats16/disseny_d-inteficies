@@ -1,0 +1,83 @@
+/*Todos los elementos p de la clase fondo tienen la letra muy grande*/
+p.fondo{
+    font-size: 3em;
+}
+/*Todos los div y span tendrán un borde "1px dashed grey". Usa sólo una regla.*/
+div, span{
+    border: 1px dashed gray; /*dashed= borde de rallitas*/
+
+}
+/*Todos los div al nivel superior (que no estén dentro de otro elemento puesto por tí), tienen el color de fondo: aliceblue;*/
+body >div{
+    background-color: rgb(193, 214, 233);
+}
+
+/*Todos los elementos que están directamente dentro de un div tienen el fondo lightpink
+Excepto los elementos de clase "fondo" que tendrán el color de fondo "lightblue"
+*/
+div> *:not(.fondo){
+    background-color: lightpink;
+}
+
+/*los elementos que es tan dentro de un div de que la clase sea fondo*/
+div > .fondo{
+    background-color: rgb(68, 180, 217);
+}
+
+
+/*Todos los h2 que siguen inmediatamente a un h1 tendrán el color rojo*/
+
+h1 + h2{
+    color: red;
+}
+
+/*Todos los h3 que siguen a un h1 y son hermanos de él estarán de color azul
+*/
+h1 ~ h3{
+    color: blue;
+}
+
+
+
+
+/*Todos los span que están dentro directamente de un h3 tienen color (de texto) olive
+*/
+h3 > span {
+    color: olive;
+}
+
+
+/*Todos los span que están dentro de un div son 
+ text-decoration-color:cyan;
+ text-decoration-style:wavy;
+*/
+
+div > span{
+    text-decoration-color:cyan;
+    text-decoration-style:wavy;
+
+}
+
+
+/*Todos los p, que siguen adyacentemente a un div y que éste adyacentemente sigue a su vez a un div: tienen
+	background-color:darkmagenta;
+	color:khaki;
+*/
+
+div + div +p{
+    background-color:darkmagenta;
+	color:khaki;
+}
+
+
+
+/*Todos los div que siguen inmediatamente a otro div y éste a su vez aparece después de un hermano h3 tienen un borde verde con border-radius:10px
+	border: 2px solid green;
+	border-radius: 10px;
+*/
+
+h3~div+div{
+    border: 2px solid green;
+    border-radius: 10px;
+
+}

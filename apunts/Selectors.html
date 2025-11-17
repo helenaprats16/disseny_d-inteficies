@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Actividad Final — Selectores CSS avanzados</title>
+<style>
+/* ==== CONFIGURACIÓN BASE ==== */
+body {
+  background: #fdfdfd;
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+.contenedor {
+  border: 2px solid #555;
+  padding: 10px;
+  width: 520px;
+  margin-bottom: 25px;
+}
+
+.elem {
+  display: inline-block;
+  margin: 4px;
+  padding: 6px;
+  border: 1px solid #999;
+  min-width: 25px;
+  text-align: center;
+}
+
+/* =============================================================
+   🔹 1. Solo el primer div hijo directo del body tendrá borde verde
+   ============================================================= */
+body > div:first-child {
+  outline: 4px solid green;
+}
+
+/* =============================================================
+   🔹 2. Primer span dentro de cada contenedor → fondo de imagen
+   ============================================================= */
+.contenedor > .elem:first-child {
+  background-image: url("https://via.placeholder.com/40x40/ffcc00/000000?text=1");
+  background-size: cover;
+  color: transparent;
+}
+
+/* =============================================================
+   🔹 3. Cuarto elemento dentro de cualquier .contenedor → texto blanco, fondo negro
+   ============================================================= */
+.contenedor > .elem:nth-child(4) {
+  background: black;
+  color: white;
+  border: 2px solid #333;
+}
+
+/* =============================================================
+   🔹 4. Primer párrafo dentro de cada contenedor → fondo verde claro
+   ============================================================= */
+.contenedor > p:first-of-type {
+  background: lightgreen;
+  padding: 4px;
+}
+
+/* =============================================================
+   🔹 5. Dentro de los párrafos, todos los <span> menos el primero → fondo azul claro
+   ============================================================= */
+p span:not(:first-child) {
+  background: lightblue;
+}
+
+/* =============================================================
+   🔹 6. Los elementos con clase .elem que sean múltiplos de 3 (3n)
+        dentro de un .contenedor → fondo rojo, texto blanco
+   ============================================================= */
+.contenedor > .elem:nth-child(3n) {
+  background: crimson;
+  color: white;
+}
+
+/* =============================================================
+   🔹 7. Cualquier <div> justo después de un <p> → fondo amarillo
+   ============================================================= */
+p + div {
+  background: yellow;
+}
+
+/* =============================================================
+   🔹 8. Todos los <span> que sean hermanos posteriores (~) de un <p> → borde morado
+   ============================================================= */
+p ~ span {
+  border: 2px dashed purple;
+}
+
+/* =============================================================
+   🔹 9. En el último contenedor, el último hijo (lo que sea) → fondo negro, texto blanco
+   ============================================================= */
+.contenedor:last-of-type :last-child {
+  background: black;
+  color: white;
+}
+
+/* =============================================================
+   🔹 10. Los <div> que contengan <span> pero no tengan la clase .especial
+        → contorno naranja
+   ============================================================= */
+div:has(span):not(.especial) {
+  outline: 3px solid orange;
+}
+
+/* =============================================================
+   🔹 11. En #bloque2, los span impares → sombra verde; pares → roja
+   ============================================================= */
+#bloque2 span:nth-child(odd) {
+  box-shadow: 0 0 5px 2px limegreen;
+}
+#bloque2 span:nth-child(even) {
+  box-shadow: 0 0 5px 2px red;
+}
+</style>
+</head>
+<body>
+
+<h2>Actividad Final — Selectores avanzados</h2>
+
+<!-- 🔸 BLOQUE 1 -->
+<div class="contenedor" id="bloque1">
+  <p>
+    Primer párrafo del bloque 1 —
+    <span>1.1</span><span>1.2</span><span>1.3</span>
+  </p>
+
+  <div>Div hermano justo después del párrafo</div>
+
+  <span class="elem">A</span>
+  <span class="elem">B</span>
+  <span class="elem">C</span>
+  <span class="elem">D</span>
+  <span class="elem">E</span>
+  <span class="elem">F</span>
+</div>
+
+<!-- 🔸 BLOQUE 2 -->
+<div class="contenedor especial" id="bloque2">
+  <p>
+    Párrafo dentro del bloque 2 —
+    <span>2.1</span>
+    <span>2.2</span>
+    <span>2.3</span>
+  </p>
+
+  <div>Div hermano del párrafo</div>
+
+  <span class="elem">A</span>
+  <span class="elem">B</span>
+  <span class="elem">C</span>
+  <span class="elem">D</span>
+  <span class="elem">E</span>
+  <span class="elem">F</span>
+  <span class="elem">G</span>
+</div>
+
+<!-- 🔸 BLOQUE 3 -->
+<div class="contenedor" id="bloque3">
+  <p>Último contenedor — <span>3.1</span> <span>3.2</span></p>
+
+  <span class="elem">1</span>
+  <span class="elem">2</span>
+  <span class="elem">3</span>
+  <span class="elem">4</span>
+  <span class="elem">5</span>
+  <span class="elem">6</span>
+  <span class="elem">7</span>
+</div>
+
+</body>
+</html>

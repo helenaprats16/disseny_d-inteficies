@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<link rel="stylesheet" type="text/css" 
+   href="15_css_position.css">
+
+<style>
+	.separador {
+	height:2em;
+	border:initial;
+	background-color:#eeeeee;	
+}
+</style>
+<script>
+var dato=1;
+console.log("la variable dato vale: " + dato);
+</script>
+
+</head>
+
+<body>
+
+<div style="border: 1px solid red; position: static;"> <!--és el comportament per defecte.
+No reacciona a valors com top, left-->
+ 
+ Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno
+  Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno
+  Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno
+</div>
+<div class="separador"> </div>
+<div style="border: 1px solid blue; position:static;"> 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+
+</div>
+
+
+<img style="position: relative; top:100px; left: 200px;" src="./mortadelo.jpeg"> <!--top:100px-> baixa 100 pixels || left: 200px -> es desplaça 200 pixels a la dreta-->
+
+<!--Com este dic absolute no te ningun pare relative se posiciona en base al <body> -->
+<div style="position: absolute;top: 600px; left: 100px; background-color: yellow;"> 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ 
+</div>
+<div class="separador"> </div>
+<div style="border: 1px solid;position: relative;"> <!--per a que funcione la posico absolute del span cinco es deu de posar la posicio relativa en el pare perque ...-->
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ 			<span  style="position: absolute; top: 20px; left: -100px; border: 1px dashed green; background-color: lightblue;">
+ Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco 
+ Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco 
+ Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco 
+ 			</span>
+
+			<div  style=" background-color: lightblue;">
+five five five five five five five five five five five five five five five five five
+five five five five five five five five five five five five five five five five five
+five five five five five five five five five five five five five five five five five
+
+ 			</dive>
+ 
+ Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis 
+ Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis 
+ Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis 
+</div>
+
+<div class="separador"> </div>
+<div style="">
+ 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+</div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+<div id="padre" > 
+	<div id="hijo" >
+		<div id="nieto" > </div>
+	 </div>
+</div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+
+</body>
+</html>
+

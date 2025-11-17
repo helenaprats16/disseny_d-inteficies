@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="va_ES">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" type="text/css" href="./01_css_basico_styles.css">
+<style>
+      
+.volcan {
+	background-color:darkgrey;
+	text-align:center;
+}
+
+.terremoto {
+	border:2px solid orange;
+}
+
+</style>
+
+<script>
+// Guarda la posició X on es fa mousedown (per detectar si arrosseguem a esquerra o dreta)
+let posXDown;
+
+
+// ---- FUNCIONS PRINCIPALS ---- //
+
+
+// Quan es fa clic sobre un element (mousedown)
+function down(event) {
+
+    // Guardem la posició inicial del ratolí
+    posXDown = event.pageX;
+
+    // Afegim un listener per al mouseup en eixe mateix element
+    event.target.addEventListener("mouseup", function functionUp(e) {
+
+        // Si la posició final és major → arrossegament cap a la dreta → text a la dreta
+        // Si és menor → arrossegament cap a l'esquerra → text a l'esquerra
+        event.target.style.textAlign = posXDown < e.pageX ? "right" : "left";
+
+        // Eliminem el listener de mouseup perquè no es repetisca innecessàriament
+        event.target.removeEventListener("mouseup", functionUp);
+
+    });
+}
+
+
+// Mostra totes les fulles d’estil carregades i les seues regles CSS
+function mostrarFullesEstil(element) {
+
+    // Convertim la llista de fulles d’estil(01_css_basico_style.css) en un array
+    let fulles = [...document.styleSheets];
+
+    fulles.forEach(f => {
+        // Mostrem el nom o URL de la fulla
+        element.innerHTML += "- " + f.href + "<br>";
+
+        // Llistem totes les regles CSS dins de cada fulla
+        let arrRegles = [...f.cssRules];
+
+        arrRegles.forEach(r => {
+            element.innerHTML += "Selector: " + r.selectorText + "<br>";
+            element.innerHTML += "Regla: " + r.cssText + "<br>";
+        });
+    });
+}
+
+
+// Mostra en la consola el color de fons de l’element clicat
+function mostrarEstil(event) {
+    let elementClic = event.target;//L’element que rep el clic real
+
+    // Obtenim l’estil calculat pel navegador (no només el que hi ha al CSS)
+    let fons = getComputedStyle(elementClic).backgroundColor;
+
+    console.log("L'element clicat té un fons " + fons);
+}
+
+
+
+// ---- FUNCIÓ D’INICIALITZACIÓ ---- //
+function inicializar() {
+
+    // Busquem el div on mostrarem les fulles d’estil
+    let divHojas = document.getElementById("hojas");
+
+    divHojas.innerHTML = "Hola sóc el contenidor<br>";
+
+    // Mostrem totes les fulles d’estil i les regles que contenen
+    mostrarFullesEstil(divHojas);
+
+
+    // Afegim un event 'click' a tots els fills directes del document (html, body)
+    [...document.children].forEach(fill =>
+        fill.addEventListener('click', (event) => {
+            mostrarEstil(event);
+        })
+    );
+
+
+    // Afegim un listener global de mousedown per activar la detecció de drag horitzontal
+    document.addEventListener('mousedown', down);
+}
+
+
+
+// Quan el document es carregue, executem inicializar()
+document.addEventListener("DOMContentLoaded", inicializar);
+
+</script>
+
+</head>
+<body>
+
+<h3>hojas</h3>
+<div id="hojas"> </div>
+
+
+<h3>reglas</h3>
+<div id="reglas"> </div>
+
+
+<p class="volcan"> Esto es un volcán </p>
+<p class="terremoto"> Esto es un terrmoto </p>
+<p class="maremoto"> Esto es un maremoto </p>
+<p class="inundacion"> Esto es una inundación </p>
+<div >Ejercicio: En los elementos de esta página, pinchar y arrastrar el puntero a la derecha (dentro dle mismo recuadro), justifica eltexto a la derecha. Hacerlo a la izquierda, justifica
+	el texto a la izquierda
+</div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Actividad Position y Display</title>
+
+<style>
+
+/* 🔹 ESTIL GENERAL DE LA PÀGINA */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f8ff;
+  margin: 0;
+  padding: 0;
+}
+
+/* ----------------------------------------------------------
+   🔸 BLOQUE 1 — DISPLAY: inline, block, inline-block
+-----------------------------------------------------------*/
+.seccion-display {
+  border: 2px solid #555;
+  margin: 20px;
+  padding: 10px;
+  background-color: #fff3e0;
+}
+
+.titulo {
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+/* Elementos que mostrarem amb diferents display */
+.caja {
+  border: 1px solid #333;
+  background-color: #b3e5fc;
+  padding: 8px;
+  width: 120px;
+  margin: 6px;
+}
+
+/* 🔸 inline: NO fa salt de línia, NO respecta width/height */
+.inline {
+  display: inline;
+  background-color: #7cde80;
+}
+
+/* 🔸 block: ocupa tota la línia, fa salt i respecta width/height */
+.block {
+  display: block;
+  background-color: #f8bbd0;
+}
+
+/* 🔸 inline-block: es mostra en línia però respecta dimensions */
+.inline-block {
+  display: inline-block;
+  background-color: #ffe082;
+}
+
+/* ----------------------------------------------------------
+   🔸 BLOQUE 2 — POSITION: static, relative, absolute, fixed, sticky
+-----------------------------------------------------------*/
+
+.seccion-position {
+  border: 2px solid #555;
+  margin: 20px;
+  padding: 10px;
+  background-color: #e0f7fa;
+  height: auto; 
+}
+
+/* 🔹 Posició estàtica (per defecte) */
+.static {
+  position: static;
+  border: 1px solid #000;
+  background-color: #fff;
+  padding: 10px;
+  margin: 5px;
+}
+
+/* 🔹 Posició relativa: es pot moure respecte de la seua posició original */
+.relative {
+  position: relative;
+  top: 20px; /* el mou 20px cap avall respecte a on estaria */
+  left: 30px; /* i 30px a la dreta */
+  background-color: #fce4ec;
+  border: 1px solid #880e4f;
+}
+
+/* 🔹 Posició absoluta: respecte al primer pare amb position NO static */
+.contenedor-absoluto {
+  position: relative; /* context per als fills absoluts */
+  background-color: #e8f5e9;
+  border: 2px dashed #2e7d32;
+  height: 200px;
+  margin-top: 30px;
+}
+
+.absoluto {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  background-color: #ffcc80;
+  border: 2px solid #ff9800;
+  padding: 6px;
+}
+
+/* 🔹 Posició fixa: sempre visible encara que es faça scroll */
+.fixed {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #f44336;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* 🔹 Posició sticky: es queda "enganxada" quan fas scroll */
+.sticky {
+  position: sticky;
+  top: 10px; /* es quedarà fixa a 10px de dalt quan arribe */
+  background-color: #81d4fa;
+  padding: 10px;
+  border: 1px solid #0277bd;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🧩 BLOQUE DISPLAY -->
+<div class="seccion-display">
+  <div class="titulo">1️⃣ Ejemplo de <strong>display</strong> (inline / block / inline-block)</div>
+
+  <div>
+    <span class="caja inline">INLINE 1</span>
+    <span class="caja inline">INLINE 2</span>
+    <span class="caja inline">INLINE 3</span>
+    <!-- Els INLINE apareixen tots seguits sense salt de línia -->
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="caja block">BLOCK 1</div>
+    <div class="caja block">BLOCK 2</div>
+    <div class="caja block">BLOCK 3</div>
+    <!-- Els BLOCK fan salt de línia automàtic -->
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="caja inline-block">INLINE-BLOCK 1</div>
+    <div class="caja inline-block">INLINE-BLOCK 2</div>
+    <div class="caja inline-block">INLINE-BLOCK 3</div>
+    <!-- Els INLINE-BLOCK es mostren en línia però respecten width i height -->
+  </div>
+</div>
+
+
+<!-- 🧩 BLOQUE POSITION -->
+<div class="seccion-position">
+
+  <div class="titulo">2️⃣ Ejemplo de <strong>position</strong> (static / relative / absolute / fixed / sticky)</div>
+
+  <!-- Static -->
+  <div class="static">Posición STATIC (por defecto)</div>
+
+  <!-- Relative -->
+  <div class="relative">Posición RELATIVE (movida 20px abajo y 30px a la derecha)</div>
+
+  <!-- Contenedor con Absolute -->
+  <div class="contenedor-absoluto">
+    <p>Este es un contenedor con <strong>position: relative</strong></p>
+    <div class="absoluto">
+      Caja con <strong>position: absolute</strong> <br>
+      (se mueve 40px desde arriba y derecha del contenedor)
+    </div>
+  </div>
+
+  <!-- Sticky -->
+  <div class="sticky">Posición STICKY (se queda fija arriba al hacer scroll)</div>
+
+  <!-- Text llarg per veure l'efecte sticky -->
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vulputate viverra lacus, sed egestas justo finibus id. Nulla facilisi. Curabitur a metus vitae lorem feugiat suscipit. Donec varius, lacus a facilisis convallis, turpis ligula tristique lorem, id laoreet libero arcu sed risus. Integer id orci sed tellus rhoncus tempus. Sed ut urna ut arcu fermentum faucibus. Sed luctus lorem nec augue malesuada, a varius enim ullamcorper. Donec sed tincidunt neque, vitae dignissim mi.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vulputate viverra lacus, sed egestas justo finibus id. Nulla facilisi. Curabitur a metus vitae lorem feugiat suscipit. Donec varius, lacus a facilisis convallis, turpis ligula tristique lorem, id laoreet libero arcu sed risus. Integer id orci sed tellus rhoncus tempus. Sed ut urna ut arcu fermentum faucibus. Sed luctus lorem nec augue malesuada, a varius enim ullamcorper. Donec sed tincidunt neque, vitae dignissim mi.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vulputate viverra lacus, sed egestas justo finibus id. Nulla facilisi. Curabitur a metus vitae lorem feugiat suscipit. Donec varius, lacus a facilisis convallis, turpis ligula tristique lorem, id laoreet libero arcu sed risus. Integer id orci sed tellus rhoncus tempus. Sed ut urna ut arcu fermentum faucibus. Sed luctus lorem nec augue malesuada, a varius enim ullamcorper. Donec sed tincidunt neque, vitae dignissim mi.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vulputate viverra lacus, sed egestas justo finibus id. Nulla facilisi. Curabitur a metus vitae lorem feugiat suscipit. Donec varius, lacus a facilisis convallis, turpis ligula tristique lorem, id laoreet libero arcu sed risus. Integer id orci sed tellus rhoncus tempus. Sed ut urna ut arcu fermentum faucibus. Sed luctus lorem nec augue malesuada, a varius enim ullamcorper. Donec sed tincidunt neque, vitae dignissim mi.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vulputate viverra lacus, sed egestas justo finibus id. Nulla facilisi. Curabitur a metus vitae lorem feugiat suscipit. Donec varius, lacus a facilisis convallis, turpis ligula tristique lorem, id laoreet libero arcu sed risus. Integer id orci sed tellus rhoncus tempus. Sed ut urna ut arcu fermentum faucibus. Sed luctus lorem nec augue malesuada, a varius enim ullamcorper. Donec sed tincidunt neque, vitae dignissim mi.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vulputate viverra lacus, sed egestas justo finibus id. Nulla facilisi. Curabitur a metus vitae lorem feugiat suscipit. Donec varius, lacus a facilisis convallis, turpis ligula tristique lorem, id laoreet libero arcu sed risus. Integer id orci sed tellus rhoncus tempus. Sed ut urna ut arcu fermentum faucibus. Sed luctus lorem nec augue malesuada, a varius enim ullamcorper. Donec sed tincidunt neque, vitae dignissim mi.</p>
+
+  <p>... (mucha más altura para poder hacer scroll) ...</p>
+  <p>... baja más y verás cómo el sticky se queda arriba, mientras el fixed rojo sigue fijo abajo ...</p>
+</div>
+
+<!-- Botón fijo (fixed) -->
+<div class="fixed">
+  BOTÓN FIJO <br>
+  (position: fixed)
+</div>
+
+</body>
+</html>

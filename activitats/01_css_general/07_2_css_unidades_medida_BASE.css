@@ -1,0 +1,107 @@
+
+/*:root {
+	font-size:0.8cm;
+}*/
+/*
+body {
+	font-size:1.5cm;
+}*/
+
+/* cuando se activa la clase anterior del body, ésta clase muestra que la fuente root no
+cambia y los div con esta clase siguen siendo normales en cuanto a fuente . cuando activamos la
+clase :root anterior, ésto sí cambia */
+.rem1{
+
+}
+
+.emx14 {
+
+	border: 1px solid gray;
+	}
+
+.remx14 {
+	font-size: 1.4rem;
+	background-color:lightblue;
+	}
+	
+.inicial{
+
+	}
+
+h2{
+	
+}
+
+
+/*Crea un span dentro del div anterior que ocupe la mitad que dicho div
+Cambia el tamaño del div primero para ver que mida lo que mida, el span creado es siempre la mitad
+*/
+.spanMitad {
+	background-color: aqua;
+	font-size: 50%;
+	display: inline-block;
+	font-size: inherit;
+}
+div > .spanMitad {
+	
+}
+
+
+
+
+.ancho400{
+	width: 400px;
+	border:1px solid red;
+	
+}
+
+.mitadAncho {
+	
+	border:1px solid blue;
+
+
+}
+
+.tercioPantalla{
+	border:1px solid orange;
+
+	
+	}
+
+.decimoAltoPantalla{
+	border:1px solid red;
+
+	}
+	
+.decimoAltoPantallaP{
+	border:1px dashed magenta;
+
+	}
+
+
+.decimoAnchoAlto{
+	border:1px solid green;
+	
+	}
+
+.cmcm { 
+	font-size: 1cm;
+}
+
+.cmmm { 
+	font-size: 10mm;
+}
+
+.cmin { 
+	font-size: 0.3937in;
+	
+}
+
+.cmpx { 
+	font-size: 38px;
+	
+}
+
+.cmpt { 
+	font-size: 30pt;
+}

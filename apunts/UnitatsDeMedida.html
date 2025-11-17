@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>Unitats de mesura en CSS</title>
+<style>
+
+/* 🌍 El body ocupa tot el navegador */
+body {
+  margin: 0;
+  background-color: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+/* 🔹 Caixa amb unitats absolutes (px) */
+.caixa-px {
+  width: 200px;    /* Amplària fixa de 200 píxels */
+  height: 100px;   /* Alçada fixa */
+  background-color: lightcoral;
+  margin: 20px;    /* Espai exterior de 20 píxels */
+}
+
+/* 🔹 Caixa amb unitats relatives a la pàgina (%) */
+.caixa-percent {
+  width: 50%;      /* Ocupa el 50% de l’amplària del body */
+  height: 20%;     /* Ocupa el 20% de l’alçada del body */
+  background-color: lightgreen;
+  margin: 10px;
+}
+
+/* 🔹 Caixa amb unitats relatives a la mida de lletra (em, rem) */
+.caixa-em {
+  font-size: 1em;     /* 1em = la mida de lletra del pare */
+  width: 20em;        /* 1em = amplària d’una lletra “M” (aprox) */
+  height: 5em;
+  background-color: lightskyblue;
+  margin: 1em;
+  padding: 1em;       /* 1em = espai interior igual a la mida de la lletra */
+}
+
+/* 🔹 Caixa amb unitats segons la pantalla (vw, vh) */
+.caixa-vw {
+  width: 50vw;        /* 50vw = 50% de l’amplària del viewport (pantalla) */
+  height: 20vh;       /* 20vh = 20% de l’alçada de la pantalla */
+  background-color: lightgoldenrodyellow;
+  margin: 1vh;
+  border: 2px solid orange;
+}
+
+</style>
+</head>
+<body>
+
+  <div class="caixa-px">📏 Caixa en PX (píxels, mida fixa)</div>
+  <div class="caixa-percent">📐 Caixa en % (depén del pare)</div>
+  <div class="caixa-em">🔠 Caixa en EM (depén de la mida de lletra)</div>
+  <div class="caixa-vw">🖥️ Caixa en VW/VH (depén de la pantalla)</div>
+
+</body>
+</html>

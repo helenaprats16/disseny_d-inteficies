@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<link rel="stylesheet" type="text/css" 
+   href="15_css_position.css">
+
+<style>
+	.separador {
+	height:2em;
+	border:initial;
+	background-color:#eeeeee;	
+}
+</style>
+<script>
+var dato=1;
+console.log("la variable dato vale: " + dato);
+</script>
+
+</head>
+
+<body>
+<img src="cars.jpg" style="position: fixed; top: 50px; bottom: 50px; left: 200px; width: 100px; z-index: -1;" > <!--z-index: per a posar la imagen en profunditat(per darrere de tot)-->
+
+<img src="cotxe.jpg" style="position: fixed; top: 10px; bottom:10px; width: 80px; z-index: 1;">
+
+
+<div style="border: 1px solid red; position: static;">
+ 
+ Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero  Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero
+ Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero
+ Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero
+ Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero
+ Cero Cero Cero Cero Cero Cero Cero Cero Cero Cero
+</div>
+
+<div style="border: 1px solid red; position: static;">
+ 
+ Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno
+  Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno
+  Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno Uno
+</div>
+<div class="separador"> </div>
+<div style="border: 1px solid blue; position:relative; top: 10px;"> <!--es  mou 10 pixels cap avall-->
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+ Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos Dos 
+
+</div>
+
+
+
+
+<div style="position: sticky ;top: 20px; left: 100px; background-color: yellow;"> 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres Tres 
+ 
+</div>
+<div class="separador"> </div>
+<div style="border: 1px solid;position: relative;"> <!--per a que funcione la posico absolute del span cinco es deu de posar la posicio relativa en el pare perque ...-->
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro Cuatro 
+ 			<span  style="position: absolute; top: 20px; left: -100px; border: 1px dashed green; background-color: lightblue;">
+ Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco 
+ Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco 
+ Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco Cinco 
+ 			</span>
+
+			<div  style=" background-color: lightblue;">
+five five five five five five five five five five five five five five five five five
+five five five five five five five five five five five five five five five five five
+five five five five five five five five five five five five five five five five five
+
+ 			</div>
+ 
+ Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis 
+ Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis 
+ Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis Seis 
+</div>
+
+<div class="separador"> </div>
+<div style="">
+
+</div>
+<div style="position: sticky; bottom: 20px; background-color: red;">
+ 
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+hol hola hola hola hola hola hola hola  
+
+</div>
+<div style="">
+ 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+</div>
+<div style="">
+ 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+</div>
+<div style="">
+ 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+</div>
+<div style="">
+ 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete Siete 
+</div>
+
+<div class="separador"> </div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+<div id="padre" > 
+	<div id="hijo" >
+		<div id="nieto" > </div>
+	 </div>
+</div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+<div class="separador"> </div>
+
+<div style="border: 1px solid green; position: relative; width: 550px; height: 400px;">
+<img src="arbol.jpg" style="width:200px; height:150px; position: absolute;top: 20px; left: 20px;" >
+<img src="arbol.jpg" style="width: 150px; height:100px; position: absolute; top: 170px;left: 220px;">
+<img src="arbol.jpg" style="width: 150px; height:100px; position: absolute; top: 270px;left: 370px;">
+
+
+</div>
+
+
+
+</body>
+</html>
+
