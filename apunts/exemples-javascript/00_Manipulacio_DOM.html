@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Examen Práctico JavaScript</title>
+    <style>
+      .contenedor {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin: 10px;
+      }
+      .destacado {
+        background-color: yellow;
+      }
+      .seleccionado {
+        border: 2px solid red;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="titulo">Ejemplo Examen Práctico JavaScript</h1>
+
+    <div id="contenedor-principal" class="contenedor">
+      <p class="parrafo">Este es el primer párrafo.</p>
+      <p class="parrafo destacado">
+        Este es el segundo párrafo y está destacado.
+      </p>
+      <p class="parrafo">Este es el tercer párrafo.</p>
+      <div>
+        <p class="parrafo interior">Párrafo dentro de un div.</p>
+      </div>
+    </div>
+
+    <button id="btn-contar">Contar elementos</button>
+    <button id="btn-alternar">Alternar clase</button>
+
+    <div id="resultados"></div>
+
+    <script>
+      // EJERCICIO 1: Completa esta función para que muestre en el div#resultados:
+      // - El número total de elementos con clase "parrafo"
+      // - El número de elementos con clase "destacado"
+      // - El texto del primer elemento con clase "parrafo"
+      function contarElementos() {
+        let elementos_parrafo = document.querySelectorAll(".parrafo"); // torna una llista de tots els elements que tenen la classe ".parrafo"
+        let resultadosDiv = document.getElementById("resultados");
+        let elementos_destacado = document.querySelectorAll(".destacado");
+
+        resultadosDiv.innerHTML = ""; //netejar-lo
+
+        resultadosDiv.innerHTML +=
+          "Numero total de elementos con clase 'parrafo' : " +
+          elementos_parrafo.length +
+          "<br>";
+
+        resultadosDiv.innerHTML +=
+          "Numero total de elementos con clase 'destacado' : " +
+          elementos_destacado.length +
+          "<br>";
+
+        if (elementos_parrafo.length > 0) {
+          resultadosDiv.innerHTML +=
+            "TEXTO: " + elementos_parrafo[0].textContent + "<br>";
+        }
+      }
+
+      // EJERCICIO 2: Completa esta función para que:
+      // - Alternar (añadir/quitar) la clase "seleccionado" al hacer clic en cualquier párrafo
+      // - Mostrar en consola el texto del párrafo clicado
+      function manejarClicParrafo(event) {
+        let element = event.currentTarget; //element que ha rebut el clic
+        element.classList.toggle("seleccionado"); //añadir o eliminar la clase seleccionada
+        console.log(element.textContent);
+      }
+
+      // EJERCICIO 3: Completa esta función para que:
+      // - Recorra todos los elementos hijos del div#contenedor-principal
+      // - Muestre en consola información de cada elemento (tagName y primeras 30 letras del texto)
+      function mostrarArbolElementos() {
+        const contenedor = document.getElementById("contenedor-principal");
+        const hijos = contenedor.children;
+
+        for (let i = 0; i < hijos.length; i++) {
+          const elemento = hijos[i];
+          console.log(
+            `Tag: ${elemento.tagName} - Texto: ${elemento.textContent.slice(
+              0,
+              30
+            )}`
+          );
+        }
+      }
+
+      // EJERCICIO 4: Completa esta función para que:
+      // - Reciba un array de números
+      // - Devuelva un nuevo array con los números pares multiplicados por 2
+      // - Y los números impares multiplicados por 3
+      function procesarNumeros(numeros) {
+        let nuevo_array = [...numeros];
+
+        for (let i = 0; i < nuevo_array.length; i++) {
+          if (nuevo_array[i] % 2 == 0) {
+            nuevo_array[i] *= 2;
+          } else {
+            nuevo_array[i] *= 3;
+          }
+        }
+        console.log("El nuevo array es:" + nuevo_array);
+      }
+
+      // EJERCICIO 5: Completa esta función para que:
+      // - Reciba un array de strings
+      // - Devuelva un objeto con la frecuencia de cada string (cuántas veces aparece cada uno)
+      function contarFrecuencias(palabras) {
+        const frecuencia = {};//crea un objecte
+        palabras.forEach((palabra) => {//es recorre cada lletra del array 
+             // Si la paraula ja està en l'objecte, li sumem 1
+            // Si no està, l'inicialitzem amb 0 i després li sumem 1
+            frecuencia[palabra] = (frecuencia[palabra] || 0) + 1;
+        });
+        console.log(frecuencia);
+      }
+
+      // Inicialización - NO MODIFICAR
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .getElementById("btn-contar")
+          .addEventListener("click", contarElementos);
+        document
+          .getElementById("btn-alternar")
+          .addEventListener("click", function () {
+            document.querySelector(".parrafo").classList.toggle("destacado"); //toggle significa canviar de un estat a un altre
+          });
+
+        // Añadir event listeners a todos los párrafos
+        const parrafos = document.querySelectorAll(".parrafo");
+        parrafos.forEach((p) =>
+          p.addEventListener("click", manejarClicParrafo)
+        );
+
+        // Tests para verificar tu código (NO MODIFICAR)
+        console.log(procesarNumeros([1, 2, 3, 4, 5])); // Debería mostrar [3, 4, 9, 8, 15]
+        console.log(contarFrecuencias(["a", "b", "a", "c", "b", "a"])); // Debería mostrar {a: 3, b: 2, c: 1}
+
+        // Llamar a la función para mostrar el árbol de elementos
+        mostrarArbolElementos();
+      });
+    </script>
+  </body>
+</html>

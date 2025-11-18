@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Menú Desplegable</title>
+  <style>
+    .menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .boton-menu {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .contenido-menu {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+      border-radius: 5px;
+    }
+
+    .contenido-menu a {
+      display: block;
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .contenido-menu a:hover {
+      background: #f0f0f0;
+    }
+
+    .mostrar {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="menu">
+    <button class="boton-menu">Menú Principal ▼</button>
+    <div class="contenido-menu">
+      <a href="#home">Inicio</a>
+      <a href="#about">Sobre Nosotros</a>
+      <a href="#services">Servicios</a>
+      <a href="#contact">Contacto</a>
+    </div>
+  </div>
+
+  <script>
+    function inicializarMenu() {
+      ////////////////////////////////////////////////////////////
+      // EJERCICIO 2: Completa esta función (3 puntos)
+      // 1. Selecciona el botón del menú y el contenido del menú
+      // 2. Añade un event listener al botón para mostrar/ocultar el menú
+      // 3. Cuando se haga clic en el botón:
+      //    - Alterna la clase 'mostrar' en el contenido del menú
+      // 4. BONUS: Cierra el menú cuando se haga clic fuera de él
+      /////////////////////////////////////////////////////////////
+
+      // 1. Selecciona el botón del menú y el contenido del menú
+    const botonMenu = document.querySelector('.boton-menu');
+    const contenidoMenu = document.querySelector('.contenido-menu');
+    
+    // 2. Añade event listener al botón para mostrar/ocultar el menú
+    botonMenu.addEventListener('click', function() {
+        // Alterna la clase 'mostrar' en el contenido del menú
+        contenidoMenu.classList.toggle('mostrar');
+    });
+    
+    // 3. BONUS: Cierra el menú cuando se haga clic fuera de él
+    document.addEventListener('click', function(event) {
+        // Si el clic NO fue en el botón del menú NI en el contenido del menú
+        if (!botonMenu.contains(event.target) && !contenidoMenu.contains(event.target)) {
+            contenidoMenu.classList.remove('mostrar');
+        }
+    });
+
+    }
+
+    document.addEventListener('DOMContentLoaded', inicializarMenu);
+  </script>
+</body>
+
+</html>
